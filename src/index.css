@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fredoka", "Fraunces", serif;
+  --font-sans: "Quicksand", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: #FDFBF7; /* Soft clay warm village cream background */
+  color: #1D2A20;
+  font-family: var(--font-sans);
+}
+
+/* Playful, chunky buttons with bouncy feel */
+.btn-playful {
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.btn-playful:hover {
+  transform: scale(1.03) translateY(-1.5px);
+}
+.btn-playful:active {
+  transform: scale(0.97) translateY(0.5px);
+}
+
+/* Custom button states & soft organic scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #E6DCBF;
+  border-radius: 9999px;
+  border: 2px solid #FDFBF7;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10B981;
+}

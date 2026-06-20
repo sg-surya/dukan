@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile directory storing roles and signup timestamps",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The user's official email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "seller", "admin"],
+          "description": "Authorized account level concept"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The user's full name"
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "First profile registration timestamp"
+        }
+      },
+      "required": ["email", "role", "fullName"]
+    },
+    "Shop": {
+      "title": "Boutique Shop",
+      "description": "Merchant storefront specifications",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Custom boutique shop document identifier"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Foreign relation mapping to matching owner UID"
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "The owner's full name"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the boutique"
+        },
+        "logo": {
+          "type": "string",
+          "description": "Emoji logo of the boutique"
+        },
+        "description": {
+          "type": "string",
+          "description": "Introductory profile text for the boutique"
+        },
+        "category": {
+          "type": "string",
+          "description": "Operating specialty and layout category"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "pending", "rejected"],
+          "description": "Administrative moderation status"
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "Creation timestamp"
+        }
+      },
+      "required": ["id", "ownerId", "ownerName", "name", "category", "status"]
+    },
+    "Product": {
+      "title": "Product Item",
+      "description": "A catalog inventory item published by a verified boutique seller",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique product catalog identifier"
+        },
+        "shopId": {
+          "type": "string",
+          "description": "Foreign key relation pointer matching hosting Shop doc"
+        },
+        "shopName": {
+          "type": "string",
+          "description": "Pre-evaluated cache of the hosting shop name"
+        },
+        "name": {
+          "type": "string",
+          "description": "Product retail title"
+        },
+        "description": {
+          "type": "string",
+          "description": "Aesthetic spec sheet and material composition details"
+        },
+        "image": {
+          "type": "string",
+          "description": "Emoji visual asset indicator"
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in INR"
+        },
+        "stock": {
+          "type": "number",
+          "description": "Remaining merchant stock"
+        },
+        "category": {
+          "type": "string",
+          "description": "Secondary filter classification Category"
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "Timestamp of initial release"
+        }
+      },
+      "required": ["id", "shopId", "shopName", "name", "price", "stock", "category"]
+    },
+    "Order": {
+      "title": "Boutique Order",
+      "description": "Customer cash-on-delivery order placed with specific boutique vendors",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Tracking handle representing order ID"
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference matching the purchasing buyer profile"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Name written on shipping delivery address"
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "Profile email reference"
+        },
+        "shopId": {
+          "type": "string",
+          "description": "Hosting shop reference mapping"
+        },
+        "shopName": {
+          "type": "string",
+          "description": "Shop name reference"
+        },
+        "items": {
+          "type": "array",
+          "description": "Vector list of order detail objects"
+        },
+        "total": {
+          "type": "number",
+          "description": "Total purchase price in INR"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "shipped", "completed", "cancelled"],
+          "description": "Seller order tracking state"
+        },
+        "deliveryAddress": {
+          "type": "object",
+          "description": "Customer shipping coordinates object"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Financial processor (always 'COD')"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "Transaction processor settlement state"
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "Order creation timestamp"
+        }
+      },
+      "required": ["id", "customerId", "customerName", "shopId", "shopName", "items", "total", "status", "deliveryAddress"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Individual member profiling records keyed by Auth UID"
+    },
+    "shops/{shopId}": {
+      "schema": "Shop",
+      "description": "Active boutique shop profiles indexed by shopId"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Merchant storefront inventory lists matching specific products"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Cash on delivery transaction logs"
+    }
+  }
+}

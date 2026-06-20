@@ -1,0 +1,6 @@
+{
+  "name": "DukaanHub Marketplace",
+  "description": "Multi-vendor local Kirana and general store provisions marketplace where spot storekeepers can register dukaans, publish stock, and accept neighbourhood cash-on-delivery orders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
